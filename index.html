@@ -1,276 +1,984 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="imagens/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="imagens/favicon-16x16.png">
-    <link rel="manifest" href="./site.webmanifest">
-    <title>Apresentação Pessoal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matheus Henrique — UX/UI Designer &amp; Product Analyst</title>
+<meta name="description" content="UX/UI Designer especializado em Design Systems e produtos digitais transacionais complexos, com atuação em saúde e ERP corporativo.">
+<style>
+/* =========================================================
+   Matheus Henrique — UX/UI Portfolio
+   Design tokens: clinical calm meets Figma-frame precision
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --paper: #0A2339;
+  --paper-raised: #0F3350;
+  --ink: #F4F7FA;
+  --ink-soft: #B9C6D3;
+  --ink-faint: #7C93A8;
+  --teal: #1D9E75;
+  --teal-soft: #123B34;
+  --amber: #2E6FA8;
+  --amber-soft: #10314C;
+  --line: #1D3A54;
+  --dark: #081826;
+  --dark-paper: #0F3350;
+
+  --font-display: 'Inter', serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --maxw: 1120px;
+  --radius: 3px;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } *{ animation: none !important; transition: none !important; } }
+
+body{
+  margin:0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  background-image:
+    radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -14px -14px;
+}
+
+img{ max-width:100%; display:block; }
+a{ color: inherit; text-decoration: none; }
+h1,h2,h3,h4{ font-family: var(--font-display); font-weight: 600; margin: 0; color: var(--ink); }
+p{ margin: 0; }
+
+::selection{ background: var(--teal); color: var(--dark); }
+
+a:focus-visible, button:focus-visible{
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap{
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ---------- eyebrow / mono labels ---------- */
+.eyebrow{
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before{
+  content: "";
+  width: 18px; height: 1px;
+  background: var(--teal);
+  display: inline-block;
+}
+
+/* ---------- estado tags (signature element) ---------- */
+.tag{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  white-space: nowrap;
+}
+.tag::before{
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  flex-shrink: 0;
+}
+.tag--sucesso{ color: var(--teal); border-color: color-mix(in srgb, var(--teal) 35%, var(--line)); }
+.tag--sucesso::before{ background: var(--teal); }
+.tag--progresso{ color: var(--amber); border-color: color-mix(in srgb, var(--amber) 35%, var(--line)); }
+.tag--progresso::before{ background: var(--amber); animation: pulse 1.8s ease-in-out infinite; }
+.tag--breve{ color: var(--ink-faint); }
+
+@keyframes pulse{
+  0%,100%{ opacity: 1; }
+  50%{ opacity: 0.35; }
+}
+
+/* ---------- figma-style frame (signature element) ---------- */
+.frame{
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  padding: 2px;
+}
+.frame::before, .frame::after,
+.frame .corner-tl, .frame .corner-br{ content: ""; }
+.frame-corner{
+  position: absolute;
+  width: 14px; height: 14px;
+  pointer-events: none;
+}
+.frame-corner.tl{ top: -1px; left: -1px; border-top: 2px solid var(--teal); border-left: 2px solid var(--teal); }
+.frame-corner.br{ bottom: -1px; right: -1px; border-bottom: 2px solid var(--teal); border-right: 2px solid var(--teal); }
+.frame-caption{
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  padding: 8px 4px 2px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---------- nav ---------- */
+header.site{
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.nav-mark{
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-mark b{
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.nav-mark::after{
+  content: "";
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 22px; height: 3px;
+  background: var(--teal);
+  border-radius: 2px;
+}
+.nav-links{
+  display:flex;
+  gap: 28px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.nav-links a{ transition: color .15s; }
+.nav-links a:hover{ color: var(--teal); }
+.nav-cta{
+  border: 1px solid var(--ink);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+.nav-cta:hover{ background: var(--ink); color: var(--paper); }
+
+@media (max-width: 720px){
+  .nav-links{ display:none; }
+}
+
+/* ---------- hero ---------- */
+.hero{
+  padding: 88px 0 72px;
+}
+.hero-top{
+  display:flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.hero h1{
+  font-size: clamp(42px, 6vw, 74px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  max-width: 15ch;
+  margin: 18px 0 26px;
+}
+.hero h1 em{ font-style: italic; color: var(--teal); }
+.hero-lede{
+  font-size: 19px;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin-bottom: 40px;
+}
+.hero-lede b{ color: var(--ink); font-weight: 600; }
+
+.pill-row{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+.pill{
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: var(--ink-soft);
+  background: var(--paper-raised);
+}
+.pill--accent{
+  color: #A8F0D6;
+  background: var(--teal-soft);
+  border-color: color-mix(in srgb, var(--teal) 45%, var(--line));
+}
+
+.cta-row{ display:flex; gap:14px; flex-wrap: wrap; }
+.btn{
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary{ background: var(--ink); color: var(--paper); }
+.btn-primary:hover{ background: var(--teal); }
+.btn-secondary{ border: 1px solid var(--ink); }
+.btn-secondary:hover{ background: var(--paper-raised); border-color: var(--teal); color: var(--teal); }
+
+/* ---------- stat strip ---------- */
+.stats{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.stat{
+  padding: 26px 20px;
+  border-left: 1px solid var(--line);
+}
+.stat:first-child{ border-left: none; padding-left: 0; }
+.stat .num{ font-family: var(--font-display); font-size: 34px; color: var(--teal); }
+.stat .label{ font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+@media (max-width: 720px){
+  .stats{ grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3){ border-left: none; padding-left:0; }
+}
+
+/* ---------- section shell ---------- */
+section{ padding: 96px 0; }
+.section-head{ margin-bottom: 52px; max-width: 62ch; }
+.section-head h2{ font-size: clamp(30px, 4vw, 44px); margin-top: 14px; line-height: 1.12; }
+.section-head p{ color: var(--ink-soft); margin-top: 16px; font-size: 16.5px; }
+
+/* ---------- sobre ---------- */
+.about-grid{
+  display:grid;
+  grid-template-columns: 280px 1fr;
+  gap: 56px;
+  align-items: start;
+}
+.avatar-frame{
+  aspect-ratio: 1;
+  width: 100%;
+}
+.avatar-mono{
+  width:100%; height:100%;
+  background: var(--dark);
+  color: var(--paper);
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-display);
+  font-size: 64px;
+}
+.about-copy p{ color: var(--ink-soft); font-size: 17px; margin-bottom: 18px; }
+.about-copy p:last-child{ margin-bottom:0; }
+.about-copy b{ color: var(--ink); font-weight: 600; }
+
+.timeline{ margin-top: 40px; display:flex; flex-direction: column; }
+.tl-item{
+  display:grid;
+  grid-template-columns: 100px 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.tl-item:last-child{ border-bottom: 1px solid var(--line); }
+.tl-date{ font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-faint); padding-top: 3px; }
+.tl-role{ font-weight: 600; }
+.tl-org{ color: var(--ink-soft); font-size: 14.5px; margin-top: 2px; }
+
+@media (max-width: 780px){
+  .about-grid{ grid-template-columns: 1fr; }
+  .avatar-frame{ max-width: 200px; }
+}
+
+/* ---------- skills ---------- */
+.skills-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.skill-cell{
+  background: var(--paper-raised);
+  padding: 22px 24px;
+}
+.skill-cell h4{ font-family: var(--font-mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal); margin-bottom: 10px; }
+.skill-cell ul{ margin:0; padding:0; list-style:none; color: var(--ink-soft); font-size: 14.5px; line-height: 1.9; }
+
+@media (max-width: 780px){ .skills-grid{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px){ .skills-grid{ grid-template-columns: 1fr; } }
+
+/* ---------- projects ---------- */
+.proj-list{ display:flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.proj-card{
+  background: var(--paper-raised);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 28px;
+  align-items: center;
+  transition: background .15s;
+}
+.proj-card:hover{ background: var(--teal-soft); }
+.proj-num{ font-family: var(--font-mono); color: var(--ink-faint); font-size: 14px; }
+.proj-title{ font-size: 24px; margin-bottom: 8px; }
+.proj-desc{ color: var(--ink-soft); font-size: 15px; max-width: 60ch; }
+.proj-meta{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; }
+.proj-arrow{
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 10px 18px;
+  white-space: nowrap;
+}
+.proj-card:hover .proj-arrow{ background: var(--ink); color: var(--paper); }
+
+@media (max-width: 780px){
+  .proj-card{ grid-template-columns: 1fr; }
+  .proj-arrow{ width: fit-content; }
+}
+
+/* ---------- contact ---------- */
+.contact-section{ background: var(--dark); color: var(--paper); }
+.contact-section .eyebrow{ color: var(--amber); }
+.contact-section .eyebrow::before{ background: var(--amber); }
+.contact-section h2{ color: var(--paper); }
+.contact-section p{ color: color-mix(in srgb, var(--paper) 70%, transparent); }
+.contact-links{ display:flex; flex-wrap:wrap; gap: 16px; margin-top: 40px; }
+.contact-links a{
+  font-family: var(--font-mono);
+  font-size: 14px;
+  border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  padding: 14px 22px;
+  border-radius: 999px;
+  color: var(--paper);
+}
+.contact-links a:hover{ background: var(--paper); color: var(--dark); }
+
+footer{
+  padding: 28px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  display:flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  background: var(--dark);
+}
+footer .wrap{ display:flex; justify-content: space-between; width:100%; color: color-mix(in srgb, var(--paper) 45%, transparent); }
+
+/* ---------- processo (como eu trabalho) ---------- */
+.process-list{
+  display:flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.process-item{
+  background: var(--paper-raised);
+  padding: 32px 40px;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.process-num{
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--teal);
+  line-height: 1;
+}
+.process-item h4{ font-size: 19px; margin-bottom: 8px; }
+.process-item p{ color: var(--ink-soft); font-size: 15px; }
+
+@media (max-width: 640px){
+  .process-item{ grid-template-columns: 1fr; padding: 28px 24px; }
+  .process-num{ font-size: 24px; }
+}
+
+/* ---------- depoimentos ---------- */
+.testimonial-grid{
+  display:grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.testimonial-card{
+  background: var(--paper-raised);
+  padding: 40px;
+}
+.testimonial-quote{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+.testimonial-author{ display:flex; align-items:center; gap: 14px; }
+.testimonial-avatar{
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--teal);
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.testimonial-name{ font-weight: 600; font-size: 15px; }
+.testimonial-role{ font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
+.testimonial-name a{ color: inherit; border-bottom: 1px solid var(--line); }
+.testimonial-name a:hover{ color: var(--teal); border-color: var(--teal); }
+
+.testimonial-empty{
+  background: var(--paper-raised);
+  padding: 40px;
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+}
+.testimonial-empty p{ color: var(--ink-faint); font-size: 14.5px; }
+
+@media (max-width: 780px){
+  .testimonial-grid{ grid-template-columns: 1fr; }
+}
+
+/* ---------- leituras recentes ---------- */
+.reading-list{ display:flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.reading-item{
+  background: var(--paper-raised);
+  padding: 22px 28px;
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.reading-item .source{ font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .04em; }
+.reading-item .title{ font-size: 15.5px; margin-top: 4px; }
+.reading-item .go{ font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-faint); white-space: nowrap; }
+.reading-item:hover .go{ color: var(--teal); }
+
+/* ---------- resume button (breve state) ---------- */
+.btn-breve{
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+}
+
+.case-hero{ padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
+.back-link{ font-family: var(--font-mono); font-size: 13px; color: var(--ink-soft); display:inline-flex; align-items:center; gap:8px; margin-bottom: 32px; }
+.back-link:hover{ color: var(--teal); }
+.case-hero h1{ font-size: clamp(34px, 5vw, 54px); max-width: 20ch; margin: 18px 0 24px; }
+.case-meta{ display:grid; grid-template-columns: repeat(4,1fr); gap: 24px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 24px; }
+.case-meta .k{ font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-faint); margin-bottom: 6px; }
+.case-meta .v{ font-size: 15px; font-weight: 500; }
+@media (max-width: 780px){ .case-meta{ grid-template-columns: 1fr 1fr; } }
+
+.case-body{ max-width: 760px; }
+.case-block{ margin-bottom: 56px; }
+.case-block h3{ font-size: 22px; margin-bottom: 16px; }
+.case-block p{ color: var(--ink-soft); font-size: 16.5px; margin-bottom: 16px; }
+.case-block ul{ color: var(--ink-soft); font-size: 16px; padding-left: 20px; line-height: 1.9; }
+.case-block li{ margin-bottom: 6px; }
+
+.pending-frame{
+  aspect-ratio: 16/9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    repeating-linear-gradient(135deg, var(--teal-soft), var(--teal-soft) 10px, var(--paper-raised) 10px, var(--paper-raised) 20px);
+}
+.pending-frame span{
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--teal);
+  background: var(--paper-raised);
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.quote-block{
+  border-left: 2px solid var(--amber);
+  padding: 4px 0 4px 24px;
+  margin: 40px 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.next-case{
+  border-top: 1px solid var(--line);
+  padding: 56px 0;
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.next-case .eyebrow{ margin-bottom: 8px; }
+.next-case h3{ font-size: 26px; }
+
+</style>
 </head>
-
 <body>
-    <div class="container">
-        <header id="home">
-            <div class="image-wrapper">
-                <img src="./imagens/backgroundDeveloper.jpg" alt="">
-            </div>
-            <div class="banner">
-                <h1>Front-end, Analista & Desenvolvedor de Sistemas</h1>
-                <p>Matheus Henrique de Souza</p>
-                <button>Saiba mais</button>
-            </div>
-        </header>
 
-        <div class="hamburguer">
-            <div class="line" id="line1"></div>
-            <div class="line" id="line2"></div>
-            <div class="line" id="line3"></div>
-            <span>Fechar</span>
+<header class="site">
+  <nav class="nav">
+    <div class="nav-mark"><b>MHS</b> · ux/ui</div>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#processo">Processo</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a class="nav-cta" href="mailto:matheushs.profissional@gmail.com">Falar comigo →</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="eyebrow">estado: <span class="tag tag--sucesso">disponível para novos projetos</span></div>
+      </div>
+
+      <h1>Interfaces que <em>organizam</em> sistemas complexos.</h1>
+
+      <p class="hero-lede">
+        Sou <b>Matheus Henrique</b>, UX/UI Designer e Analista de Negócios em Natal/RN.
+        Conduzo fluxos, wireframes e protótipos para produtos transacionais de alta
+        complexidade — de um ERP corporativo modular a sistemas hospitalares de
+        oncologia — sempre documentando cada estado da interface para que o que é
+        desenhado vire, de fato, o que é construído.
+      </p>
+
+      <div class="pill-row">
+        <span class="pill pill--accent">UX/UI Design</span>
+        <span class="pill">Design Systems</span>
+        <span class="pill">Figma</span>
+        <span class="pill">Discovery &amp; Delivery</span>
+        <span class="pill">Acessibilidade · WCAG 2.2</span>
+        <span class="pill">Sistemas Transacionais B2B</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projetos">Ver projetos →</a>
+        <a class="btn btn-secondary" href="https://linkedin.com/in/matheushsprofissional" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-secondary" href="assets/curriculo-matheus-henrique.pdf" download>Currículo em PDF ↓</a>
+      </div>
+    </div>
+
+    <div class="wrap" style="margin-top:64px;">
+      <div class="stats">
+        <div class="stat">
+          <div class="num">4+</div>
+          <div class="label">anos em produtos digitais</div>
+        </div>
+        <div class="stat">
+          <div class="num">8+</div>
+          <div class="label">módulos de ERP mapeados</div>
+        </div>
+        <div class="stat">
+          <div class="num">100+</div>
+          <div class="label">funções documentadas</div>
+        </div>
+        <div class="stat">
+          <div class="num">3</div>
+          <div class="label">idiomas · PT · EN · Libras</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">01 · sobre</div>
+        <h2>De atendimento ao cliente a Design Systems em saúde.</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="avatar-frame frame">
+          <div class="frame-corner tl"></div>
+          <div class="frame-corner br"></div>
+          <div class="avatar-mono">MH</div>
         </div>
 
-        <aside class="sidebar">
-            <nav>
-                <ul class="menu">
-                    <li class="menu-item"><a href="#" class="menu-link">Home</a></li>
-                    <li class="menu-item"><a href="#knowledge" class="menu-link">Conhecimento</a></li>
-                    <li class="menu-item"><a href="#projects" class="menu-link">Projetos</a></li>
-                    <li class="menu-item"><a href="#contact" class="menu-link">Contato</a></li>
-                    <li class="menu-item"><a href="#budget" class="menu-link">Orçamento</a></li>
-                </ul>
-            </nav>
-            <div class="social-media">
-                <a href="#"><i class="fab fa-facebook" title="Facebook"></i></a>
-                <a href="#"><i class="fab fa-github-alt" title="GitHub"></i></a>
-                <a href="#"><i class="fab fa-twitter" title="Twitter"></i></a>
-            </div>
-        </aside>
+        <div class="about-copy">
+          <p>
+            Formado em <b>Análise e Desenvolvimento de Sistemas</b> pelo IFRN, com
+            especialização em <b>TI para Área da Saúde</b> pela UFRN, atuo hoje como
+            Analista de Negócios na Liga Norte Riograndense Contra o Câncer, conduzindo
+            o ciclo completo de UX/UI para sistemas hospitalares — desde a pesquisa e
+            arquitetura da informação até a documentação funcional entregue ao time
+            de desenvolvimento.
+          </p>
+          <p>
+            Meu trabalho principal hoje é a concepção de um <b>ERP corporativo modular</b>
+            (8+ módulos, 100+ funções mapeadas) em desenvolvimento para comercialização
+            B2B a outras instituições de saúde — e a manutenção do Design System que
+            sustenta esse e outros produtos do ecossistema: paleta, tipografia,
+            biblioteca de componentes e diretrizes de acessibilidade conforme WCAG 2.2.
+          </p>
+          <p>
+            Também sou fluente em <b>Libras</b>, o que trouxe pra mim um olhar mais
+            apurado sobre acessibilidade: não como checklist, mas como comunicação
+            real com quem usa o que eu desenho — médicos, técnicos e pacientes em
+            momentos delicados de tratamento.
+          </p>
+        </div>
+      </div>
 
-        <section class="section-knowledge" id="knowledge">
-            <div class="section-header">
-                <h1>Conhecimentos</h1>
-            </div>
-            <div class="knowledges">
-                <div class="knowledges-group-one">
-                    <div class="knowledge">
-                        <div class="knowledge-header">
-                            <i class="fab fa-html5"></i>
-                            <h3>HTML</h3>
-                        </div>
-                        <div class="knowledge-text">
-                            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-                                has
-                                been the industry's standard dummy text ever since the 1500s.</p>
-                        </div>
-                    </div>
-                    <div class="knowledge">
-                        <div class="knowledge-header">
-                            <i class="fab fa-css3-alt"></i>
-                            <h3>CSS</h3>
-                        </div>
-                        <div class="knowledge-text">
-                            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-                                has
-                                been the industry's standard dummy text ever since the 1500s.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="knowledges-group-two">
-                    <div class="knowledge">
-                        <div class="knowledge-header">
-                            <i class="fab fa-js"></i>
-                            <h3>Javascript</h3>
-                        </div>
-                        <div class="knowledge-text">
-                            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-                                has
-                                been the industry's standard dummy text ever since the 1500s.</p>
-                        </div>
-                    </div>
-                    <div class="knowledge-image-wrapper">
-                        <img src="./imagens/knowledge.png" alt="Imagem conhecimento.">
-                    </div>
-                    <div class="knowledge">
-                        <div class="knowledge-header">
-                            <i class="fab fa-github-alt"></i>
-                            <h3>Git & GitHub</h3>
-                        </div>
-                        <div class="knowledge-text">
-                            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-                                has
-                                been the industry's standard dummy text ever since the 1500s.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="knowledges-group-one">
-                    <div class="knowledge">
-                        <div class="knowledge-header">
-                            <i class="fab fa-html5"></i>
-                            <h3>Teste</h3>
-                        </div>
-                        <div class="knowledge-text">
-                            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-                                has
-                                been the industry's standard dummy text ever since the 1500s.</p>
-                        </div>
-                    </div>
-                    <div class="knowledge">
-                        <div class="knowledge-header">
-                            <i class="fab fa-html5"></i>
-                            <h3>Teste</h3>
-                        </div>
-                        <div class="knowledge-text">
-                            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-                                has
-                                been the industry's standard dummy text ever since the 1500s.</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="section-projects" id="projects">
-            <div class="section-header">
-                <h1>Projetos</h1>
-            </div>
-            <div class="projects">
-                <div class="card" id="project-1">
-                    <div class="card-image-wrapper">
-                        <img src="./imagens/maintenance.png" alt="Imagem do Projeto 1.">
-                    </div>
-                    <div class="card-info">
-                        <h2>Projeto 1</h2>
-                        <h3>Javascript</h3>
-                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting ndustry. Lorem Ipsum has
-                            been the industry's standard dummy text ever since the 1500s.</p>
-                    </div>
-                </div>
-                <div class="card" id="project-2">
-                    <div class="card-image-wrapper">
-                        <img src="./imagens/maintenance.png" alt="Imagem do Projeto 1.">
-                    </div>
-                    <div class="card-info">
-                        <h2>Projeto 2</h2>
-                        <h3>HTML</h3>
-                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-                            been the industry's standard dummy text ever since the 1500s.</p>
-                    </div>
-                </div>
-                <div class="card" id="project-3">
-                    <div class="card-image-wrapper">
-                        <img src="./imagens/maintenance.png" alt="Imagem do Projeto 1.">
-                    </div>
-                    <div class="card-info">
-                        <h2>Projeto 3</h2>
-                        <h3>CSS</h3>
-                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-                            been the industry's standard dummy text ever since the 1500s.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-dots">
-                <div class="dot">
-                    <a href="#project-1">1</a>
-                </div>
-                <div class="dot">
-                    <a href="#project-2">2</a>
-                </div>
-                <div class="dot">
-                    <a href="#project-3">3</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-contact" id="contact">
-            <div class="contact-wrapper">
-                <div class="contact-left"></div>
-                <div class="contact-right">
-                    <h1>Contato</h1>
-                    <form>
-                        <div class="input-group">
-                            <input type="text" class="field" id="name">
-                            <label for="name" class="field-label">Nome:</label>
-                        </div>
-                        <div class="input-group">
-                            <input type="text" class="field" id="email">
-                            <label for="email" class="field-label">E-mail</label>
-                        </div>
-                        <div class="input-group">
-                            <textarea class="field" id="message"></textarea>
-                            <label for="message" class="field-label">Mensagem</label>
-                        </div>
-                        <button type="submit" class="button-submit">Enviar</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-budget" id="budget">
-            <div class="budget-wrapper">
-                <h1>Faça um orçamento</h1>
-                <form>
-                    <label for="quantity">Quantidade de páginas</label>
-                    <input type="number" min="1" name="quantity" id="quantity">
-                    <label for="js">Preciso de um script JS</label>
-                    <input type="checkbox" name="js" id="script-needed">
-                    <label>Layout</label>
-                    <div class="group-layout">
-                        <div>
-                            <input type="radio" name="layout" id="layout-yes">
-                            <label for="layout-yes">Preciso de um layout</label>
-                        </div>
-                        <div>
-                            <input type="radio" name="layout" id="layout-no">
-                            <label for="layout-no">Já tenho um layout</label>
-                        </div>
-                    </div>
-                    <label for="deadline">Prazo</label>
-                    <input type="range" name="deadline" id="deadline" min="1" max="10">
-                    <label id="price">R$0,00</label>
-
-                    <button class="button-budget" type="submit">Enviar</button>
-                </form>
-            </div>
-        </section>
-
-        <footer>
-            <div class="footer-content">
-                <p>
-                    Copyright &copy; 2022, Matheus HS - Todos os direitos reservados
-                </p>
-                <div class="social-list">
-                    <ul>
-                        <li>
-                            <a href="#">
-                                <i class="fab fa-facebook"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#">
-                                <i class="fab fa-github-alt"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </footer>
-
-        <a href="#home" id="link-to-top">
-            <i class="fas fa-arrow-up"></i>
-        </a>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2026 — atual</div>
+          <div>
+            <div class="tl-role">Analista de Negócios (UX/UI)</div>
+            <div class="tl-org">Liga Norte Riograndense Contra o Câncer</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2023 — 2026</div>
+          <div>
+            <div class="tl-role">Programador de TI</div>
+            <div class="tl-org">Liga Norte Riograndense Contra o Câncer</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2022 — 2023</div>
+          <div>
+            <div class="tl-role">Residente em Tecnologia</div>
+            <div class="tl-org">Liga Norte Riograndense Contra o Câncer</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2020 — 2022</div>
+          <div>
+            <div class="tl-role">Assistente de Vendas · Expert em Interação</div>
+            <div class="tl-org">Big Shop E-commerce · Teleperformance (Netflix)</div>
+          </div>
+        </div>
+      </div>
     </div>
-</body>
-<script src="script.js"></script>
+  </section>
 
+  <!-- PROCESSO -->
+  <section id="processo">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">02 · como eu trabalho</div>
+        <h2>Do requisito à interface implementada.</h2>
+        <p>Um processo repetível, pensado para reduzir ambiguidade entre o que é desenhado e o que chega em produção.</p>
+      </div>
+
+      <div class="process-list">
+        <div class="process-item">
+          <div class="process-num">01</div>
+          <div>
+            <h4>Discovery</h4>
+            <p>Levantamento de requisitos junto a Product Owner, Tech Lead e áreas envolvidas, alinhando viabilidade técnica, regras de negócio e necessidade real do usuário antes de desenhar qualquer tela.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-num">02</div>
+          <div>
+            <h4>Fluxos &amp; Prototipação</h4>
+            <p>Construção de wireframes e protótipos de alta fidelidade em Figma, mapeando jornadas completas — não telas isoladas — para entender o impacto de cada decisão no fluxo todo.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-num">03</div>
+          <div>
+            <h4>Design System</h4>
+            <p>Consolidação de paleta, tipografia e componentes reutilizáveis, aplicando diretrizes de acessibilidade (WCAG 2.2) desde a concepção, não como revisão posterior.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-num">04</div>
+          <div>
+            <h4>Documentação &amp; Handoff</h4>
+            <p>Especificação funcional detalhada em Figma + ClickUp, incluindo todos os estados de tela — vazio, carregando, erro, sucesso — para reduzir ambiguidade na implementação.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <div class="process-num">05</div>
+          <div>
+            <h4>Validação</h4>
+            <p>Testes de usabilidade e dinâmicas com usuários reais, antes e depois da entrega, garantindo adoção real na rotina de trabalho — não só aprovação em protótipo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">03 · competências</div>
+        <h2>Do fluxo à especificação funcional.</h2>
+        <p>As ferramentas e processos que uso no dia a dia para levar uma ideia até virar interface implementada.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-cell">
+          <h4>Design</h4>
+          <ul>
+            <li>UX/UI Design</li>
+            <li>Design Systems</li>
+            <li>Arquitetura da Informação</li>
+            <li>Usabilidade &amp; Interação</li>
+            <li>Acessibilidade · WCAG 2.2</li>
+          </ul>
+        </div>
+        <div class="skill-cell">
+          <h4>Processo</h4>
+          <ul>
+            <li>Discovery &amp; Delivery</li>
+            <li>Scrum / Kanban híbrido</li>
+            <li>Análise de Requisitos</li>
+            <li>Testes de Usabilidade</li>
+            <li>Mentoria Técnica</li>
+          </ul>
+        </div>
+        <div class="skill-cell">
+          <h4>Ferramentas</h4>
+          <ul>
+            <li>Figma (fluxos e protótipos hi-fi)</li>
+            <li>ClickUp (handoff funcional)</li>
+            <li>HTML · CSS · JavaScript</li>
+            <li>.NET / ASP.NET MVC</li>
+            <li>React Native</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">04 · projetos</div>
+        <h2>Produtos digitais para sistemas transacionais complexos.</h2>
+        <p>Sistemas internos de saúde envolvem dados sensíveis — os cases abaixo focam no processo, nas decisões de design e nos resultados, com imagens sendo adicionadas conforme forem liberadas.</p>
+      </div>
+
+      <div class="proj-list">
+        <a class="proj-card" href="case-erp.html">
+          <div class="proj-num">01</div>
+          <div>
+            <div class="proj-title">ERP corporativo modular para saúde</div>
+            <div class="proj-desc">Design System e prototipação de um ERP com 8+ módulos e 100+ funções, em desenvolvimento para comercialização B2B a instituições de saúde.</div>
+            <div class="proj-meta">
+              <span class="tag tag--progresso">em progresso</span>
+              <span class="pill">Figma</span>
+              <span class="pill">Design System</span>
+            </div>
+          </div>
+          <div class="proj-arrow">Ver case →</div>
+        </a>
+
+        <a class="proj-card" href="case-oncologia-sistema.html">
+          <div class="proj-num">02</div>
+          <div>
+            <div class="proj-title">Jornadas clínicas do sistema hospitalar</div>
+            <div class="proj-desc">Desenho de fluxos completos para Agendamento, Triagem, Anamnese Médica e Internações, validados com equipes multidisciplinares.</div>
+            <div class="proj-meta">
+              <span class="tag tag--sucesso">em produção</span>
+              <span class="pill">Figma</span>
+              <span class="pill">Usabilidade</span>
+            </div>
+          </div>
+          <div class="proj-arrow">Ver case →</div>
+        </a>
+
+        <a class="proj-card" href="case-app-oncologia.html">
+          <div class="proj-num">03</div>
+          <div>
+            <div class="proj-title">App de acompanhamento oncológico</div>
+            <div class="proj-desc">Concepção de um app mobile para pacientes acompanharem exames, ciclos de tratamento e agendamentos, com Design System próprio.</div>
+            <div class="proj-meta">
+              <span class="tag tag--sucesso">entregue</span>
+              <span class="pill">React Native</span>
+              <span class="pill">Mobile</span>
+            </div>
+          </div>
+          <div class="proj-arrow">Ver case →</div>
+        </a>
+
+        <a class="proj-card" href="case-prescricao.html">
+          <div class="proj-num">04</div>
+          <div>
+            <div class="proj-title">Redesenho da prescrição eletrônica</div>
+            <div class="proj-desc">Simplificação do fluxo de prescrição radioterápica, com aprovação direta do corpo médico para a mudança de layout.</div>
+            <div class="proj-meta">
+              <span class="tag tag--sucesso">entregue</span>
+              <span class="pill">ASP.NET MVC</span>
+              <span class="pill">Fluxo clínico</span>
+            </div>
+          </div>
+          <div class="proj-arrow">Ver case →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">05 · depoimentos</div>
+        <h2>O que dizem sobre trabalhar comigo.</h2>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            "Sua atuação em UI/UX foi um grande diferencial, principalmente na criação
+            de protótipos e no desenvolvimento de soluções focadas na experiência do
+            usuário. Sempre se preocupou em aplicar boas práticas de design, manter
+            consistência nas interfaces e colaborar com o time para construir soluções
+            eficientes. Recomendo seu trabalho com confiança."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">GG</div>
+            <div>
+              <div class="testimonial-name">
+                <a href="https://www.linkedin.com/in/gabriel-galvao-medeiros/" target="_blank" rel="noopener">Gabriel Galvão ↗</a>
+              </div>
+              <div class="testimonial-role">Desenvolvedor Full Stack · Liga Norte Riograndense Contra o Câncer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-empty">
+          <span class="tag tag--breve">mais depoimentos em breve</span>
+          <p>Novas recomendações já foram solicitadas a colegas de squad e lideranças e serão adicionadas assim que respondidas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS placeholder anchor kept below via existing section -->
+
+  <!-- LEITURAS RECENTES -->
+  <section id="leituras">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">06 · leituras recentes</div>
+        <h2>O que venho estudando.</h2>
+        <p>Uma lista curta e viva do que tenho lido sobre design, acessibilidade e produtos de saúde.</p>
+      </div>
+
+      <div class="reading-list">
+        <a class="reading-item" href="#" target="_blank" rel="noopener">
+          <div>
+            <div class="source">fonte</div>
+            <div class="title">Título do artigo ou recurso 1</div>
+          </div>
+          <span class="go">Ler →</span>
+        </a>
+        <a class="reading-item" href="#" target="_blank" rel="noopener">
+          <div>
+            <div class="source">fonte</div>
+            <div class="title">Título do artigo ou recurso 2</div>
+          </div>
+          <span class="go">Ler →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="contact-section">
+    <div class="wrap">
+      <div class="eyebrow">08 · contato</div>
+      <h2 style="margin-top:14px; font-size:clamp(30px,4vw,44px);">Vamos conversar sobre o seu produto?</h2>
+      <p style="margin-top:16px; font-size:17px; max-width:56ch;">
+        Estou disponível para oportunidades de UX/UI Design, Design Systems e produtos
+        digitais em saúde ou sistemas transacionais.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:matheushs.profissional@gmail.com">✉ matheushs.profissional@gmail.com</a>
+        <a href="https://linkedin.com/in/matheushsprofissional" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Matheus Henrique · UX/UI Designer · Natal, RN</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+</body>
 </html>

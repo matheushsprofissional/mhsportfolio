@@ -1,40 +1,36 @@
-# personal-presentation
-Apresentação pessoal
+# Portfólio — Matheus Henrique
 
-## Tarefas
+Portfólio de UX/UI Design, construído em HTML/CSS puro (sem frameworks, sem build).
 
-O controle das tarefas desse projeto será realizado no GitHub
+## Estrutura
 
-## Ícones
+```
+index.html                    → página inicial
+case-erp.html                 → case: ERP corporativo modular
+case-oncologia-sistema.html   → case: jornadas clínicas do sistema hospitalar
+case-app-oncologia.html       → case: app de acompanhamento oncológico
+case-prescricao.html          → case: prescrição eletrônica
+assets/styles.css             → estilos compartilhados (se estiver usando a versão com CSS externo)
+```
 
-- :package: Nova funcionalidade
-- :up: Autalização
-- :bug: Correção de bug
-- :checkered_flag: Release
+## Rodando localmente
 
-## Sites Utilizados
+Não precisa de `npm install` nem `npm run dev` — é um site estático.
 
-- https://fontawesome.com/icons/
-- https://fonts.google.com/
-- https://uigradients.com/
-- https://favicon.io/
-- https://unsplash.com/
+**Opção mais simples:** abra `index.html` direto no navegador.
 
-## Unidades de Medidas do CSS
+**Com live reload (recomendado ao editar):**
+1. Abra a pasta no VS Code
+2. Instale a extensão "Live Server"
+3. Clique com botão direito em `index.html` → "Open with Live Server"
 
-- Layout Fixo:
-    - Pixel (px)
+**Via terminal:**
+```
+npx serve
+```
 
-- Layout Fluido:
-    - Porcentagem (%)
-    - Automática (auto)
-    - Viewport Height (vh)
-    - viewport Width (vw)
+## Deploy na Vercel
 
-- Textos Fixos
-    - 1px: 0.75pt
-    - 16px: 12pt, 1rem
-
-- Textos Fluidos
-    - Multiplicado pelo elemento pai (em)
-    - Multiplicado pelo elemento raiz (rem)
+Este projeto não precisa de configuração de build. Ao importar no painel da
+Vercel, deixe o "Framework Preset" como **Other** e não defina Build Command
+nem Output Directory — a Vercel serve os arquivos estáticos diretamente.
