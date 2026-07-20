@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#0A2339"/>
-  <text x="32" y="42" font-family="Inter, -apple-system, sans-serif" font-weight="700" font-size="22" fill="#FFFFFF" text-anchor="middle">MHS</text>
-  <rect x="20" y="47" width="24" height="4" rx="2" fill="#1D9E75"/>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="64" height="64" rx="8" fill="#0A2339"/>
+<g clip-path="url(#clip0_461_2)">
+<path d="M12.5681 10H21.9164L31.7899 34.1952H32.2101L42.0836 10H51.4318V46.0115H44.0793V22.5724H43.7816L34.5034 45.8357H29.4966L20.2183 22.4844H19.9208V46.0115H12.5681V10Z" fill="white"/>
+<path d="M49.1478 49.0115H14.8521C13.4746 49.0115 12.3579 50.1282 12.3579 51.5057C12.3579 52.8832 13.4746 53.9999 14.8521 53.9999H49.1478C50.5254 53.9999 51.6421 52.8832 51.6421 51.5057C51.6421 50.1282 50.5254 49.0115 49.1478 49.0115Z" fill="#1D9E75"/>
+</g>
+<defs>
+<clipPath id="clip0_461_2">
+<rect width="39.2842" height="44" fill="white" transform="translate(12.3579 10)"/>
+</clipPath>
+</defs>
 </svg>
