@@ -16,23 +16,7 @@
 </head>
 
 <body id="top">
-  <a href="#top" style="
-  position: fixed;
-  bottom: 2rem;
-  right: 1rem;
-  z-index: 1000;
-  border: none;
-  outline: none;
-  background-color: #177561;
-  color: #eee;
-  cursor: pointer;
-  padding: .5rem 1rem;
-  border-radius: 2rem;
-  font-size: 1rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  transition: background-color 0.3s;">
-    ↑
-  </a>
+  <button class="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
 
   <header class="site">
     <nav class="nav">
@@ -69,17 +53,17 @@
       <div class="wrap" style="display: flex; flex-direction: column; gap: 2rem;">
         <!-- <h1>Interfaces que <em>organizam</em> sistemas complexos.</h1> -->
         <span class="welcome" style="font-size: 1.5rem;"><em>Olá! Boas-vindas ao meu portfólio.</em></span>
+        <h1>
+          Sou o <br>
+          <span style="color: #1D9E75">Matheus Henrique</span>
+          Product Designer & UX/UI.
+        </h1>
         <div class="avatar-hero frame">
           <div class="avatar-mono">
             <img style="background-size: cover;" src="/assets/foto-matheus.png" alt="Foto de Matheus Henrique"
               class="avatar-img">
           </div>
         </div>
-        <h1>
-          Sou o <br>
-          <span style="color: #1D9E75">Matheus Henrique</span>
-          Product Designer & UX/UI.
-        </h1>
 
         <p class="description">
           Responsável pela concepção, evolução e entrega de produtos digitais de média e alta complexidade,
@@ -110,7 +94,7 @@
     <section id="sobre" class="sobre">
       <div class="wrap">
         <div class="section-head">
-          <h2 style="margin-bottom: 1rem;">Sobre mim</h2>
+          <h2>Sobre mim</h2>
         </div>
 
         <div class="about-grid">

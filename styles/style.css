@@ -68,6 +68,38 @@ body {
   background-position: -14px -14px;
 }
 
+.btn-back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 1rem;
+  z-index: 1000;
+  border: none;
+  outline: none;
+  background-color: #177561;
+  color: #eee;
+  cursor: pointer;
+  padding: .5rem 1rem;
+  border-radius: 99rem;
+  font-size: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  animation: surgirBotao linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0px 800px;
+  transition: background-color 0.3s;
+}
+
+@keyframes surgirBotao {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
 img {
   max-width: 105%;
   display: block;
@@ -253,6 +285,12 @@ header.site {
   margin: 0 auto;
 }
 
+@media (max-width: 600px) {
+  .nav {
+    padding: 1rem;
+  }
+}
+
 .nav-mark {
   display: flex;
   align-items: center;
@@ -395,7 +433,6 @@ header.site {
   .stats {
     height: max-content;
     grid-template-columns: repeat(2, 1fr);
-    gap: .5rem !important;
   }
 
   .stat:nth-child(3) {
@@ -419,7 +456,7 @@ header.site {
     font-size: .6rem !important;
   }
 
-  .hero .nav-cta{
+  .hero .nav-cta {
     width: 100% !important;
     text-align: center;
     margin: 1rem 0;
@@ -573,7 +610,7 @@ header.site {
 
 /* ---------- section shell ---------- */
 section {
-  padding: 96px 0;
+  padding: 2rem 1rem;
 }
 
 .section-head {
@@ -596,6 +633,12 @@ section {
 /* ---------- sobre ---------- */
 .sobre {
   background: var(--paper);
+}
+
+@media (max-width: 600px) {
+  .sobre .wrap {
+    padding: 0 !important;
+  }
 }
 
 .about-grid {
