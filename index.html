@@ -15,21 +15,43 @@
   <link rel="alternate" hreflang="x-default" href="https://mhsportfolio-six.vercel.app/" />
 </head>
 
-<body>
+<body id="top">
+  <a href="#top" style="
+  position: fixed;
+  bottom: 2rem;
+  right: 1rem;
+  z-index: 1000;
+  border: none;
+  outline: none;
+  background-color: #177561;
+  color: #eee;
+  cursor: pointer;
+  padding: .5rem 1rem;
+  border-radius: 2rem;
+  font-size: 1rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s;">
+    ↑
+  </a>
+
   <header class="site">
     <nav class="nav">
       <div class="nav-mark">
-        <a href="#hero">
-          <img src="/assets/logo-branca.svg" style="height: 2rem;">
+        <a href="#top">
+          <img src="/assets/logo-branca.svg" style="height: 1.8rem;">
         </a>
       </div>
       <div class="nav-links">
-        <a href="#sobre" style="width: 5.5rem; display: flex; justify-content: center; align-items: center;">Sobre mim</a>
+        <a href="#sobre" style="width: 5.5rem; display: flex; justify-content: center; align-items: center;">Sobre
+          mim</a>
         <!-- <a href="#processo" style="width: 5.5rem; display: flex; justify-content: center; align-items: center;">Processo</a> -->
         <!-- <a href="#skills" style="width: 5.5rem; display: flex; justify-content: center; align-items: center;">Competências</a>  -->
-        <a href="#projetos" style="width: 5.5rem; display: flex; justify-content: center; align-items: center;">Projetos</a>
-        <a href="#depoimentos" style="width: 5.5rem; display: flex; justify-content: center; align-items: center;">Depoimentos</a>
-        <a href="#contato" style="width: 5.5rem; display: flex; justify-content: center; align-items: center;">Contato</a>
+        <a href="#projetos"
+          style="width: 5.5rem; display: flex; justify-content: center; align-items: center;">Projetos</a>
+        <a href="#depoimentos"
+          style="width: 5.5rem; display: flex; justify-content: center; align-items: center;">Depoimentos</a>
+        <a href="#contato"
+          style="width: 5.5rem; display: flex; justify-content: center; align-items: center;">Contato</a>
       </div>
       <!-- <div class="lang-switch">
         <a href="/index.html" class="active">PT</a>
@@ -41,48 +63,56 @@
   </header>
 
   <main>
+
     <!-- HERO -->
     <section class="hero" id="hero">
       <div class="wrap" style="display: flex; flex-direction: column; gap: 2rem;">
-
         <!-- <h1>Interfaces que <em>organizam</em> sistemas complexos.</h1> -->
-        <h1>Olá! Sou o<br><em>Matheus Souza.</em></h1>
+        <span class="welcome" style="font-size: 1.5rem;"><em>Olá! Boas-vindas ao meu portfólio.</em></span>
+        <div class="avatar-hero frame">
+          <div class="avatar-mono">
+            <img style="background-size: cover;" src="/assets/foto-matheus.png" alt="Foto de Matheus Henrique"
+              class="avatar-img">
+          </div>
+        </div>
+        <h1>
+          Sou o <br>
+          <span style="color: #1D9E75">Matheus Henrique</span>
+          Product Designer & UX/UI.
+        </h1>
 
-        <P style="font-size: 1.3rem; color: #eee">
-          Dediquei os últimos<span style="font-style: italic; font-weight: 700; color: #1D9E75"> 4 anos em projetos de
-            sistemas complexos</span> que começaram do zero ou evoluíram de soluções já existentes. Minha principal
-          forma de atuação é a concepção de experiências digitais que tornem os sistemas mais intuitivos, consistentes,
-          acessíveis e modernos.
-        </P>
+        <p class="description">
+          Responsável pela concepção, evolução e entrega de produtos digitais de média e alta complexidade,
+          conduzindo projetos de ponta a ponta, em colaboração direta com equipes diversas.
+        </p>
 
         <div class="stats">
-          <div class="stat">
-            <div class="num" style="font-weight: 600; font-style: italic;">4+ anos</div>
+          <div class="stat" style="border: solid 2px #266AA1;">
+            <div class="num" style="font-size: 2rem; font-weight: 600; font-style: italic;">4+ anos</div>
             <div class="label">de experiência com produtos digitais</div>
           </div>
-          <div class="stat">
-            <div class="num" style="font-weight: 600; font-style: italic;">22</div>
+          <div class="stat" style="border: solid 2px #177561;">
+            <div class="num" style="font-size: 2rem; font-weight: 600; font-style: italic;">22</div>
             <div class="label">Projetos com atuações diretas</div>
           </div>
-          <div class="stat">
-            <div class="num" style="font-weight: 600; font-style: italic;">3</div>
-            <div class="label">Sistemas complexos criados do zero</div>
+          <div class="stat" style="border: solid 2px #266AA1;">
+            <div class="num" style="font-size: 2rem; font-weight: 600; font-style: italic;">3</div>
+            <div class="label">Sistemas complexos criados</div>
           </div>
         </div>
         <a class="nav-cta" href="#projetos" style="width: fit-content;">
           Veja meus projetos
         </a>
       </div>
-
     </section>
 
     <!-- SOBRE -->
     <section id="sobre" class="sobre">
       <div class="wrap">
         <div class="section-head">
-            <h2 style="margin-bottom: 1rem;">Sobre mim.</h2>
+          <h2 style="margin-bottom: 1rem;">Sobre mim</h2>
         </div>
-        
+
         <div class="about-grid">
           <div class="avatar-frame frame">
             <div class="avatar-mono">
@@ -92,17 +122,25 @@
           </div>
 
           <div class="about-copy">
-            
-            <h2 style="font-style: italic; width: 1200px;">"Transformando sistemas em <em style="color: #177561">experiências marcantes.</em>"</h2>
+
+            <h2 style="font-style: italic; width: 100%;">"Transformando sistemas em <em
+                style="color: #177561">experiências marcantes.</em>"</h2>
             <br>
             <p>
-              Sou formado em <b>Análise e Desenvolvimento de Sistemas</b> pelo IFRN, com especialização em <b>TI para Área da Saúde</b> pela UFRN. Atuei como Analista de Negócios na Liga Norte Riograndense Contra o Câncer, conduzindo o ciclo completo de UX/UI para sistemas hospitalares — da descoberta e pesquisa, passando pela requisição e definição, até a prototipação e teste. Entregando ao time de desenvolvimento todo o projeto definido.
+              Sou formado em <b>Análise e Desenvolvimento de Sistemas</b> pelo IFRN, com especialização em <b>TI para
+                Área da Saúde</b> pela UFRN. Atuei como Analista de Negócios na Liga Norte Riograndense Contra o Câncer,
+              conduzindo o ciclo completo de UX/UI para sistemas hospitalares — da descoberta e pesquisa, passando pela
+              requisição e definição, até a prototipação e teste. Entregando ao time de desenvolvimento todo o projeto
+              definido.
             </p>
             <p>
-              No meu último trabalho, concebi, em conjunto com a equipe, um <b>ERP corporativo modular</b> (design system, 8 módulos iniciais, com mais de 100 funções mapeadas e mais de 200 telas prototipadas) para substituição de sistemas terceiros utilizados internamente na instituição.
+              No meu último trabalho, concebi, em conjunto com a equipe, um <b>ERP corporativo modular</b> (design
+              system, 8 módulos iniciais, com mais de 100 funções mapeadas e mais de 200 telas prototipadas) para
+              substituição de sistemas terceiros utilizados internamente na instituição.
             </p>
             <p>
-              Atualmente, estudo a criação de produtos por meio de IA e quais os impactos dessas soluções na experiência do usuário.
+              Atualmente, estudo a criação de produtos por meio de IA e quais os impactos dessas soluções na experiência
+              do usuário.
             </p>
           </div>
         </div>
@@ -146,12 +184,13 @@
           </div>
         </div>
         <div class="tl-item">
-            <div class="tl-date">Ateriormente</div>
-            <div>
-              <div class="tl-role">Outros empregos não citados</div>
-              <div class="tl-org">Estágio N2 (TCE/RN), Editor de vídeos (IMD/Bolsista), Gesseiro, Aux. torneiro mecânico,</div>
+          <div class="tl-date">Ateriormente</div>
+          <div>
+            <div class="tl-role">Outros empregos não citados</div>
+            <div class="tl-org">Estágio N2 (TCE/RN), Editor de vídeos (IMD/Bolsista), Gesseiro, Aux. torneiro mecânico,
             </div>
           </div>
+        </div>
       </div>
     </section>
 
@@ -341,18 +380,19 @@
         </div>
 
         <div class="testimonial-grid">
-          <div class="testimonial-card">
+          <div class="testimonial-card" style="background-color: #266AA1 !important;">
             <p class="testimonial-quote">
-              "Sua atuação em UI/UX foi um grande diferencial, principalmente na criação
-              de protótipos e no desenvolvimento de soluções focadas na experiência do
-              usuário. Sempre se preocupou em aplicar boas práticas de design, manter
-              consistência nas interfaces e colaborar com o time para construir soluções
-              eficientes. Recomendo seu trabalho com confiança."
+              "Com forte atuação em UX/UI, Matheus transforma necessidades em soluções intuitivas e bem estruturadas.
+              Seu foco na experiência do usuário, atenção aos detalhes e colaboração fazem dele um profissional
+              altamente recomendado para equipes de Produto."<br>
+              <a href="https://www.linkedin.com/in/matheushsprofissional/#:~:text=todas%20as%20pendentes-,Recebidas%20(2),-Fornecidas"
+                style="font-size: .85rem; color: #eee;" target="_blank" rel="noopener">Lei na íntegra em:
+                linkedin.com/recomendações</a>
             </p>
             <div class="testimonial-author">
               <div
                 style="background: #eee; width: 48px; height: 48px; display:flex; align-items: center; justify-content: center; border-radius: 100%; overflow: hidden;">
-                <img class="testimonial-avatar" src="/assets/avatar/gabrielgalvao.png" alt="Foto de Gabriel Galvão">
+                <img class="testimonial-avatar" src="/assets/avatar/12135215448.jpg" alt="Foto de Gabriel Galvão">
               </div>
               <div>
                 <div class="testimonial-name">
@@ -360,6 +400,29 @@
                     Galvão ↗</a>
                 </div>
                 <div class="testimonial-role">Desenvolvedor Full Stack</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card" style="background-color: #177561 !important;">
+            <p class="testimonial-quote">
+              "Matheus reúne visão técnica, pensamento crítico e foco em soluções. Com experiência em Front-end e UX/UI,
+              destaca-se pela proatividade, comunicação e colaboração, sendo um profissional capaz de gerar valor em
+              equipes de Produto."<br>
+              <a href="https://www.linkedin.com/in/matheushsprofissional/#:~:text=todas%20as%20pendentes-,Recebidas%20(2),-Fornecidas"
+                style="font-size: .85rem; color: #B9C6D3;" target="_blank" rel="noopener">Lei na íntegra em:
+                linkedin.com/recomendações</a>
+            </p>
+            <div class="testimonial-author">
+              <div
+                style="background: #eee; width: 48px; height: 48px; display:flex; align-items: center; justify-content: center; border-radius: 100%; overflow: hidden;">
+                <img class="testimonial-avatar" src="/assets/avatar/1662056202559.jpg" alt="Foto de Lúcio Silva">
+              </div>
+              <div>
+                <div class="testimonial-name">
+                  <a href="https://www.linkedin.com/in/jluciosilva/" target="_blank" rel="noopener">Lúcio Silva ↗</a>
+                </div>
+                <div class="testimonial-role">Senior Product Designer | UX/UI para Produtos Digitais</div>
               </div>
             </div>
           </div>
@@ -410,7 +473,8 @@
                   progresso</span>
               </div>
               <h4>Pixar in a Box</h4>
-              <p>Breve descrição do conteúdo — do que se trata e por que vale a leitura.</p>
+              <p>Comecei o Pixar in a Box para entender um pouco mais sobre motions e outras diretrizes de design.
+                Espero atualizar meus conhecimentos de motion que impactem positivamente novos projetos.</p>
             </div>
           </a>
 
@@ -427,7 +491,8 @@
                   style="border: solid 1px #266AA1; color: #eee; padding: 5px 10px; border-radius: 999px;">Concluída</span>
               </div>
               <h4>Web Content Accessibility Guidelines (WCAG) 2.2</h4>
-              <p>Breve descrição do conteúdo — do que se trata e por que vale a leitura.</p>
+              <p>A leitura do WCAG me proporcionou uma maior clareza sobre como tornar os conteúdos mais acessíveis
+                eacolhedores para usuários que dependem dessas diretrizes para um acesso equitativo.</p>
             </div>
           </a>
         </div>
