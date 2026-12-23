@@ -863,6 +863,11 @@ section {
   height: 90vh;
   scroll-margin-top: 80px;
   background: var(--paper);
+  padding: 1.5rem !important;
+}
+
+#projetos > .wrap {
+  padding: 0 !important;
 }
 
 /* ---------- contact ---------- */
@@ -1073,14 +1078,14 @@ footer .wrap {
   display: flex;
   flex-direction: row;
   gap: 1rem;
+  overflow-x: scroll;
+  overflow-y: hidden;
 }
 
 .content-card {
-  width: 22rem;
   height: 30rem;
-  background: #0A2339;
+  background: var(--paper-raised);
   border-radius: 16px;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   transition: border-color .15s, transform .15s;
