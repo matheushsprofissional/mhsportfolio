@@ -1076,6 +1076,7 @@ footer .wrap {
 /* ---------- content cards (usado em Projetos e Leituras) ---------- */
 .card-grid {
   display: flex;
+  height: 100%;
   flex-direction: row;
   gap: 1rem;
   overflow-x: scroll;
@@ -1083,6 +1084,7 @@ footer .wrap {
 }
 
 .content-card {
+  width: 22rem;
   height: 30rem;
   background: var(--paper-raised);
   border-radius: 16px;
@@ -1127,7 +1129,8 @@ footer .wrap {
 }
 
 .content-card .body {
-  padding: 24px 26px 26px;
+  width: 75vw;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1324,4 +1327,65 @@ footer .wrap {
 
 .next-case h3 {
   font-size: 26px;
+}
+
+/* TESTE-NAV-BOTTOM */
+body {
+  padding-bottom: calc(68px + env(safe-area-inset-bottom));
+}
+
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: rgba(11, 25, 44, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom));
+}
+
+[data-theme="light"] .mobile-bottom-nav {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 48px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 500;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.94);
+}
+
+.bottom-nav-item:hover,
+.bottom-nav-item.active {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* Desktop (a partir de 768px): esconde a bottom bar e devolve o menu ao topo */
+@media (width >= 768px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .mobile-bottom-nav {
+    display: none;
+  }
 }
