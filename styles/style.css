@@ -70,7 +70,7 @@ body {
 
 .btn-back-to-top {
   position: fixed;
-  bottom: 2rem;
+  bottom: 5rem;
   right: 1rem;
   z-index: 1000;
   border: none;
@@ -78,7 +78,7 @@ body {
   background-color: #177561;
   color: #eee;
   cursor: pointer;
-  padding: .5rem 1rem;
+  padding: .8rem 1.6rem;
   border-radius: 99rem;
   font-size: 1rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -460,6 +460,7 @@ header.site {
 }
 
 @media (max-width: 600px) {
+  /* HERO */
   .welcome {
     font-size: 1rem !important;
   }
@@ -471,7 +472,7 @@ header.site {
     justify-content: flex-start;
     width: 100%;
     height: 100%;
-    padding: 1.5rem;
+    padding: 1rem;
   }
 
   .hero .wrap {
@@ -537,11 +538,15 @@ header.site {
   }
 
   .hero .nav-cta {
+    display: none;
     width: 100% !important;
     text-align: center;
     border-radius: 1rem !important;
     margin: 1rem 0;
   }
+
+  /* #PROJETOS */
+
 }
 
 
@@ -1331,61 +1336,64 @@ footer .wrap {
 
 /* TESTE-NAV-BOTTOM */
 body {
-  padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
+/* 2. Transforma a barra em uma pílula flutuante descolada do Android */
 .mobile-bottom-nav {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom)); /* Descola da barra do Android */
+  left: 16px;
+  right: 16px;
+  max-width: 440px;
+  margin: 0 auto;
   z-index: 50;
+
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 8px;
+
+  /* Superfície elevada com borda sutil para criar contraste de figura-fundo */
   background-color: rgba(11, 25, 44, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border-subtle);
-  padding: 0.45rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 [data-theme="light"] .mobile-bottom-nav {
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 8px 24px rgba(11, 25, 44, 0.12);
 }
 
+/* 3. Itens internos mais discretos para não competir com o sistema */
 .bottom-nav-item {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem;
-  min-height: 48px;
-  color: var(--text-muted);
+  gap: 2px;
+  width: 48px !important;
+  height: 48px;
+  border-radius: 9999px;
+  color: var(--text-muted); /* Cinza suave nos inativos */
   text-decoration: none;
-  font-size: 0.6875rem; /* 11px */
+  font-size: 0.625rem; /* 10px */
   font-weight: 500;
-  transition: color 0.2s ease, transform 0.15s ease;
+  transition: all 0.2s ease;
 }
 
-.bottom-nav-item:active {
-  transform: scale(0.94);
-}
-
-.bottom-nav-item:hover,
-.bottom-nav-item.active {
+/* 4. Estado Ativo com indicador de pílula (Padrão Material Design 3) */
+/* .bottom-nav-item.active {
+  background-color: rgba(46, 204, 113, 0.14);
   color: var(--accent-primary);
   font-weight: 600;
-}
+} */
 
-/* Desktop (a partir de 768px): esconde a bottom bar e devolve o menu ao topo */
-@media (width >= 768px) {
-  body {
-    padding-bottom: 0;
-  }
-
-  .mobile-bottom-nav {
-    display: none;
-  }
+[data-theme="light"] .bottom-nav-item.active {
+  background-color: rgba(5, 150, 105, 0.12);
 }
