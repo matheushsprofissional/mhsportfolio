@@ -102,7 +102,6 @@ body {
 
 img {
   max-width: 105%;
-  height: 100%;
   display: block;
 }
 
@@ -1095,7 +1094,7 @@ footer .wrap {
 
 .content-card {
   width: 24rem;
-  height: 32rem;
+  height: 28rem;
   background: var(--paper-raised);
   border-radius: 16px;
   display: flex;
