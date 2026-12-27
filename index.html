@@ -81,18 +81,16 @@
   <main>
 
     <!-- HERO -->
-    <section class="hero" id="hero">
-      <div class="wrap" style="display: flex; flex-direction: column; gap: 4rem; border-radius: 0 2rem 2 rem 0;">
-
-        <div class="hero-title">
+    <section id="hero" class="hero">
+      <div class="wrap">
+        <div class="title">
           <span>Matheus Henrique</span>
-          <span class="hero-subtitle">Product Designer & UX/UI</span>
+          <span class="subtitle">Product Designer & UX/UI</span>
         </div>
-
         <p class="description">
-          Sou especialista em Produtos Digitais e Sistemas Complexos. Da descoberta à implementação, criando soluções eficientes.
+          Sou especialista em Produtos Digitais e Sistemas Complexos. Da descoberta à implementação, criando soluções
+          eficientes.
         </p>
-
         <div class="stats">
           <div class="stat">
             <div class="num">+4</div>
@@ -126,15 +124,14 @@
     </section>
 
     <!-- PROJETOS -->
-    <section id="projetos">
+    <section id="projetos" class="projetos">
       <div class="wrap">
-        <div class="section-head">
-          <h3 style="line-height: 1.2;">Meus trabalhos</h3>
-          <em class="projetos-subtitle">Do requisito à interface implementada.</em>
+        <div class="title">
+          <span>Meus trabalhos</span>
+          <span class="subtitle">Do requisito à interface implementada.</span>
         </div>
 
         <div class="card-grid">
-
           <a class="content-card" href="case-app-oncologia.html">
             <div class="cover">
               <img style="object-fit: cover;" src="/assets/lis-capa-card-2.jpg" alt="">
@@ -207,43 +204,39 @@
     <!-- SOBRE -->
     <section id="sobre" class="sobre">
       <div class="wrap">
-        <div class="section-head">
-          <h2 style="line-height: 1.2;">Sobre mim</h2>
+        <div class="title">
+          <span>Sobre mim</span>
+          <span class="subtitle">Profissionalismo e ética</span>
         </div>
 
-
-          <div style="display: flex; gap: 2rem !important;">
-            <div class="avatar-frame frame">
-              <div class="avatar-mono">
-                <img style="background-size: cover;" src="/assets/foto-matheus.png" alt="Foto de Matheus Henrique"
-                  class="avatar-img">
-              </div>
+        <div style="display: flex; gap: 2rem !important;">
+          <div class="avatar-frame frame">
+            <div class="avatar-mono">
+              <img style="background-size: cover;" src="/assets/foto-matheus.png" alt="Foto de Matheus Henrique"
+                class="avatar-img">
             </div>
           </div>
-
-        <div class="about-grid">
-
-          <div class="about-copy">
-            <p>
-              Sou formado em Análise e Desenvolvimento de Sistemas pelo <span style="font-style: italic; cursor: help;"
-                title="Instituto Federal de Educação, Ciência e Tecnologia do RN">IFRN</span>, com especialização em
-              TI para Área da Saúde pela <span style="font-style: italic; cursor: help;"
-                title="Universidade Federal do RN">UFRN</span>. Atuei no cargo de Product Designer na Liga Norte
-              Riograndense Contra o Câncer, conduzindo o ciclo completo de UX/UI para sistemas hospitalares — da
-              descoberta e pesquisa, passando pela requisição e definição, até a prototipação e teste, entregando
-              ao time de engenharia especificações completas, protótipos validados e documentação pronta para
-              implementação.
-            </p>
-            <p>
-              Atualmente, exploro a aplicação de Inteligência Artificial na concepção de produtos digitais e seu impacto
-              na eficiência dos fluxos de usuário.
-            </p>
-          </div>
         </div>
 
-        <h2>Minha trajetória profissional</h2>
-        <div class="timeline"
-          style="display: flex; flex-direction: row; gap: 1rem; margin-top: 2rem; overflow-x: auto;">
+        <div class="about-copy">
+          <p>
+            Sou formado em Análise e Desenvolvimento de Sistemas pelo <span style="font-style: italic; cursor: help;"
+              title="Instituto Federal de Educação, Ciência e Tecnologia do RN">IFRN</span>, com especialização em
+            TI para Área da Saúde pela <span style="font-style: italic; cursor: help;"
+              title="Universidade Federal do RN">UFRN</span>. Atuei no cargo de Product Designer na Liga Norte
+            Riograndense Contra o Câncer, conduzindo o ciclo completo de UX/UI para sistemas hospitalares — da
+            descoberta e pesquisa, passando pela requisição e definição, até a prototipação e teste, entregando
+            ao time de engenharia especificações completas, protótipos validados e documentação pronta para
+            implementação.
+          </p>
+          <p>
+            Atualmente, exploro a aplicação de Inteligência Artificial na concepção de produtos digitais e seu impacto
+            na eficiência dos fluxos de usuário.
+          </p>
+        </div>
+
+        <div class="title">Minha trajetória profissional</div>
+        <div class="timeline" style="display: flex; flex-direction: row; gap: 1rem; overflow-x: auto;">
           <div class="tl-item"
             style="background-color: #1B3D59; color: #B9C6D3; padding: 1rem; gap: .5rem; border: solid .05rem #B9C6D3; border-radius: 1rem;">
             <div class="tl-role">Product Designer (UX/UI)</div>
@@ -293,226 +286,70 @@
       </div>
     </section>
 
-    <!-- PROCESSO
-    <section id="processo">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Do requisito à interface implementada.</h2>
-          <p>Um processo repetível, pensado para reduzir ambiguidade entre o que é desenhado e o que chega em produção.
-          </p>
-        </div>
-
-        <div class="process-list">
-          <div class="process-item">
-            <div class="process-num">01</div>
-            <div>
-              <h4>Discovery</h4>
-              <p>Levantamento de requisitos junto a Product Owner, Tech Lead e áreas envolvidas, alinhando viabilidade
-                técnica, regras de negócio e necessidade real do usuário antes de desenhar qualquer tela.</p>
-            </div>
-          </div>
-          <div class="process-item">
-            <div class="process-num">02</div>
-            <div>
-              <h4>Fluxos &amp; Prototipação</h4>
-              <p>Construção de wireframes e protótipos de alta fidelidade em Figma, mapeando jornadas completas — não
-                telas isoladas — para entender o impacto de cada decisão no fluxo todo.</p>
-            </div>
-          </div>
-          <div class="process-item">
-            <div class="process-num">03</div>
-            <div>
-              <h4>Design System</h4>
-              <p>Consolidação de paleta, tipografia e componentes reutilizáveis, aplicando diretrizes de acessibilidade
-                (WCAG 2.2) desde a concepção, não como revisão posterior.</p>
-            </div>
-          </div>
-          <div class="process-item">
-            <div class="process-num">04</div>
-            <div>
-              <h4>Documentação &amp; Handoff</h4>
-              <p>Especificação funcional detalhada em Figma + ClickUp, incluindo todos os estados de tela — vazio,
-                carregando, erro, sucesso — para reduzir ambiguidade na implementação.</p>
-            </div>
-          </div>
-          <div class="process-item">
-            <div class="process-num">05</div>
-            <div>
-              <h4>Validação</h4>
-              <p>Testes de usabilidade e dinâmicas com usuários reais, antes e depois da entrega, garantindo adoção real
-                na rotina de trabalho — não só aprovação em protótipo.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section> -->
-
-    <!-- SKILLS
-    <section id="skills">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Do fluxo à especificação funcional.</h2>
-          <p>As ferramentas e processos que uso no dia a dia para levar uma ideia até virar interface implementada.</p>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-cell">
-            <h4>Design</h4>
-            <ul>
-              <li>UX/UI Design</li>
-              <li>Design Systems</li>
-              <li>Arquitetura da Informação</li>
-              <li>Usabilidade &amp; Interação</li>
-              <li>Acessibilidade · WCAG 2.2</li>
-            </ul>
-          </div>
-          <div class="skill-cell">
-            <h4>Processo</h4>
-            <ul>
-              <li>Discovery &amp; Delivery</li>
-              <li>Scrum / Kanban híbrido</li>
-              <li>Análise de Requisitos</li>
-              <li>Testes de Usabilidade</li>
-              <li>Mentoria Técnica</li>
-            </ul>
-          </div>
-          <div class="skill-cell">
-            <h4>Ferramentas</h4>
-            <ul>
-              <li>Figma (fluxos e protótipos hi-fi)</li>
-              <li>ClickUp (handoff funcional)</li>
-              <li>HTML · CSS · JavaScript</li>
-              <li>.NET / ASP.NET MVC</li>
-              <li>React Native</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section> -->
-
     <!-- DEPOIMENTOS -->
-    <section id="depoimentos" style="background-color: #0A2339;">
+    <section id="depoimentos" class="depoimentos">
       <div class="wrap">
-        <div class="section-head">
-          <h2>O que dizem sobre o meu trabalho.</h2>
+        <div class="title">
+          <span>Social</span>
+          <span class="subtitle">O que dizem sobre o meu trabalho.</span>
         </div>
 
         <div class="testimonial-grid">
-          <div class="testimonial-card" style="background-color: #266AA1 !important;">
-            <p class="testimonial-quote">
-              "Com forte atuação em UX/UI, Matheus transforma necessidades em soluções intuitivas e bem estruturadas.
-              Seu foco na experiência do usuário, atenção aos detalhes e colaboração fazem dele um profissional
-              altamente recomendado para equipes de Produto."<br>
+          <div class="testimonial-card">
+            <div class="body">
+              <p class="testimonial-quote">
+                "Com forte atuação em UX/UI, Matheus transforma necessidades em soluções intuitivas e bem estruturadas.
+                Seu foco na experiência do usuário, atenção aos detalhes e colaboração fazem dele um profissional
+                altamente recomendado para equipes de Produto."
+              </p>
+
               <a href="https://www.linkedin.com/in/matheushsprofissional/#:~:text=todas%20as%20pendentes-,Recebidas%20(2),-Fornecidas"
                 style="font-size: .85rem; color: #eee;" target="_blank" rel="noopener">Leia na íntegra em:
                 linkedin.com/recomendações</a>
-            </p>
-            <div class="testimonial-author">
-              <div
-                style="background: #eee; width: 48px; height: 48px; display:flex; align-items: center; justify-content: center; border-radius: 100%; overflow: hidden;">
-                <img class="testimonial-avatar" src="/assets/avatar/12135215448.jpg" alt="Foto de Gabriel Galvão">
-              </div>
-              <div>
-                <div class="testimonial-name">
-                  <a href="https://www.linkedin.com/in/gabriel-galvao-medeiros/" target="_blank" rel="noopener">Gabriel
-                    Galvão ↗</a>
+
+              <div class="testimonial-author">
+                <div
+                  style="background: #eee; width: 48px; height: 48px; display:flex; align-items: center; justify-content: center; border-radius: 100%; overflow: hidden;">
+                  <img class="testimonial-avatar" src="/assets/avatar/12135215448.jpg" alt="Foto de Gabriel Galvão">
                 </div>
-                <div class="testimonial-role">Desenvolvedor Full Stack</div>
+                <div>
+                  <div class="testimonial-name">
+                    <a href="https://www.linkedin.com/in/gabriel-galvao-medeiros/" target="_blank"
+                      rel="noopener">Gabriel
+                      Galvão ↗</a>
+                  </div>
+                  <div class="testimonial-role">Desenvolvedor Full Stack</div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="testimonial-card" style="background-color: #177561 !important;">
-            <p class="testimonial-quote">
-              "Matheus reúne visão técnica, pensamento crítico e foco em soluções. Com experiência em Front-end e UX/UI,
-              destaca-se pela proatividade, comunicação e colaboração, sendo um profissional capaz de gerar valor em
-              equipes de Produto."<br>
+          <div class="testimonial-card">
+            <div class="body">
+              <p class="testimonial-quote">
+                "Matheus reúne visão técnica, pensamento crítico e foco em soluções. Com experiência em Front-end e
+                UX/UI,
+                destaca-se pela proatividade, comunicação e colaboração, sendo um profissional capaz de gerar valor em
+                equipes de Produto."
+              </p>
               <a href="https://www.linkedin.com/in/matheushsprofissional/#:~:text=todas%20as%20pendentes-,Recebidas%20(2),-Fornecidas"
                 style="font-size: .85rem; color: #B9C6D3;" target="_blank" rel="noopener">Leia na íntegra em:
                 linkedin.com/recomendações</a>
-            </p>
-            <div class="testimonial-author">
-              <div
-                style="background: #eee; width: 48px; height: 48px; display:flex; align-items: center; justify-content: center; border-radius: 100%; overflow: hidden;">
-                <img class="testimonial-avatar" src="/assets/avatar/1662056202559.jpg" alt="Foto de Lúcio Silva">
-              </div>
-              <div>
-                <div class="testimonial-name">
-                  <a href="https://www.linkedin.com/in/jluciosilva/" target="_blank" rel="noopener">Lúcio Silva ↗</a>
+              <div class="testimonial-author">
+                <div
+                  style="background: #eee; width: 48px; height: 48px; display:flex; align-items: center; justify-content: center; border-radius: 100%; overflow: hidden;">
+                  <img class="testimonial-avatar" src="/assets/avatar/1662056202559.jpg" alt="Foto de Lúcio Silva">
                 </div>
-                <div class="testimonial-role">Senior Product Designer | UX/UI para Produtos Digitais</div>
+                <div>
+                  <div class="testimonial-name">
+                    <a href="https://www.linkedin.com/in/jluciosilva/" target="_blank" rel="noopener">Lúcio Silva ↗</a>
+                  </div>
+                  <div class="testimonial-role">Senior Product Designer | UX/UI para Produtos Digitais</div>
+                </div>
               </div>
             </div>
           </div>
 
-        </div>
-      </div>
-    </section>
-
-    <!-- LEITURAS RECENTES -->
-    <section id="leituras">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>O que venho estudando.</h2>
-          <p>Uma lista curta e viva do que tenho lido sobre design, acessibilidade e produtos de saúde.</p>
-        </div>
-
-        <div style="display: flex; flex-direction: row; gap: 1rem; overflow-x: auto; padding: 1rem 0;">
-          <a class="content-card" href="https://www.coursera.org/professional-certificates/google-ux-design"
-            target="_blank" rel="noopener">
-            <div class="cover">
-              <img style="background-size: cover;" src="/assets/capas-leituras/curso-google.jpg"
-                alt="Imagem de capa do curso Certificado Profissional de Design UX do Google">
-            </div>
-            <div class="body">
-              <div class="category">
-                <span
-                  style="background-color: #177561; color: #eee; padding: 5px 10px; border-radius: 999px;">Cursos</span>
-                <span style="background-color: #266AA1; color: #eee; padding: 5px 10px; border-radius: 999px;">Em
-                  progresso</span>
-              </div>
-              <h4>Certificação Profissional de UX Design do Google</h4>
-              <p>Iniciei o curso de UX Design da Google como forma de fundamentar minhas habilidades e expandir meu
-                conhecimento no assunto.</p>
-            </div>
-          </a>
-
-          <a class="content-card" href="https://pt.khanacademy.org/partner-content/pixar-latam" target="_blank"
-            rel="noopener">
-            <div class="cover">
-              <img style="background-size: cover;" src="/assets/capas-leituras/pixar-in-a-box.jpg"
-                alt="Imagem de capa do curso Introdução à Animação da Pixar">
-            </div>
-            <div class="body">
-              <div class="category">
-                <span
-                  style="background-color: #177561; color: #eee; padding: 5px 10px; border-radius: 999px;">Cursos</span>
-                <span style="background-color: #266AA1; color: #eee; padding: 5px 10px; border-radius: 999px;">Em
-                  progresso</span>
-              </div>
-              <h4>Pixar in a Box</h4>
-              <p>Comecei o Pixar in a Box para entender um pouco mais sobre motions e outras diretrizes de design.
-                Espero atualizar meus conhecimentos de motion que impactem positivamente novos projetos.</p>
-            </div>
-          </a>
-
-          <a class="content-card" href="https://www.w3c.br/traducoes/wcag/wcag22-pt-BR/" target="_blank" rel="noopener">
-            <div class="cover">
-              <img style="background-size: cover;" src="/assets/capas-leituras/wcag2-2-visual.jpg"
-                alt="Imagem de capa do curso Introdução à Animação da Pixar">
-            </div>
-            <div class="body">
-              <div class="category">
-                <span
-                  style="background-color: #177561; color: #eee; padding: 5px 10px; border-radius: 999px;">Leitura</span>
-                <span
-                  style="border: solid 1px #266AA1; color: #eee; padding: 5px 10px; border-radius: 999px;">Concluída</span>
-              </div>
-              <h4>Web Content Accessibility Guidelines (WCAG) 2.2</h4>
-              <p>A leitura do WCAG me proporcionou uma maior clareza sobre como tornar os conteúdos mais acessíveis
-                eacolhedores para usuários que dependem dessas diretrizes para um acesso equitativo.</p>
-            </div>
-          </a>
         </div>
       </div>
     </section>
@@ -553,37 +390,37 @@
   </footer>
 
   <nav class="mobile-bottom-nav" aria-label="Navegação principal mobile">
-      <a href="#top" class="bottom-nav-item active">
-        <svg width="16" height="16" aria-hidden="true">
-          <use href="#nav-home"></use>
-        </svg>
-        <span>Início</span>
-      </a>
-      <a href="#projetos" class="bottom-nav-item">
-        <svg width="16" height="16" aria-hidden="true">
-          <use href="#nav-projects"></use>
-        </svg>
-        <span>Projetos</span>
-      </a>
-      <a href="#sobre" class="bottom-nav-item">
-        <svg width="16" height="16" aria-hidden="true">
-          <use href="#nav-about"></use>
-        </svg>
-        <span>Sobre</span>
-      </a>
-      <a href="#depoimentos" class="bottom-nav-item">
-        <svg width="16" height="16" aria-hidden="true">
-          <use href="#nav-reviews"></use>
-        </svg>
-        <span>Social</span>
-      </a>
-      <a href="#contato" class="bottom-nav-item">
-        <svg width="16" height="16" aria-hidden="true">
-          <use href="#nav-contact"></use>
-        </svg>
-        <span>Contato</span>
-      </a>
-    </nav>
+    <a href="#top" class="bottom-nav-item active">
+      <svg width="16" height="16" aria-hidden="true">
+        <use href="#nav-home"></use>
+      </svg>
+      <span>Início</span>
+    </a>
+    <a href="#projetos" class="bottom-nav-item">
+      <svg width="16" height="16" aria-hidden="true">
+        <use href="#nav-projects"></use>
+      </svg>
+      <span>Projetos</span>
+    </a>
+    <a href="#sobre" class="bottom-nav-item">
+      <svg width="16" height="16" aria-hidden="true">
+        <use href="#nav-about"></use>
+      </svg>
+      <span>Sobre</span>
+    </a>
+    <a href="#depoimentos" class="bottom-nav-item">
+      <svg width="16" height="16" aria-hidden="true">
+        <use href="#nav-reviews"></use>
+      </svg>
+      <span>Social</span>
+    </a>
+    <a href="#contato" class="bottom-nav-item">
+      <svg width="16" height="16" aria-hidden="true">
+        <use href="#nav-contact"></use>
+      </svg>
+      <span>Contato</span>
+    </a>
+  </nav>
 
 </body>
 
